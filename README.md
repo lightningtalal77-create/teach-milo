@@ -7,6 +7,8 @@ Milo copied your notes and got stuff wrong. Teach him in your own words, and his
 - **Optional:** paste your own Anthropic API key and Claude writes Milo's mistakes instead. Off by default.
 - No account and no tracking. Every verdict shows the exact phrases it was based on.
 
+**Try it:** https://lightningtalal77-create.github.io/teach-milo/
+
 Built for [ConstructEd 2026](https://constructed-2026.devpost.com/).
 
 ## Run it
