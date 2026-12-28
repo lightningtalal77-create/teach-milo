@@ -1,0 +1,19 @@
+Biology Unit 4: Energy in Living Things
+
+Photosynthesis
+Photosynthesis is the process plants use to turn light energy into chemical energy stored in glucose. Plants take in carbon dioxide from the air and water from the soil. Using energy from sunlight, they combine these to make glucose and release oxygen as a by-product. Most of a plant's mass comes from carbon dioxide in the air, not from the soil. The word equation is carbon dioxide plus water gives glucose plus oxygen.
+
+Chloroplasts
+Photosynthesis takes place inside chloroplasts, which are found mainly in the cells of leaves. Chloroplasts contain a green pigment called chlorophyll. Chlorophyll absorbs red and blue light very well. Chlorophyll reflects green light, which is why most leaves look green to us. Root cells do not have chloroplasts because they receive no light.
+
+Light-Dependent Reactions
+The light-dependent reactions happen in the thylakoid membranes of the chloroplast. In these reactions, light energy splits water molecules into hydrogen and oxygen. The oxygen is released into the air through small pores called stomata. The energy captured from light is stored in molecules called ATP and NADPH. These energy carriers are then used in the next stage.
+
+The Calvin Cycle
+The Calvin cycle takes place in the stroma, the fluid that surrounds the thylakoids. The Calvin cycle does not need light directly, but it uses the ATP and NADPH made in the light-dependent reactions. In the Calvin cycle, carbon dioxide is fixed into a three-carbon sugar. An enzyme called rubisco captures carbon dioxide at the start of the cycle. Several turns of the cycle are needed to build one molecule of glucose.
+
+Limiting Factors
+The rate of photosynthesis increases as light intensity increases, until another factor becomes limiting. A higher concentration of carbon dioxide also increases the rate of photosynthesis. Temperature affects the enzymes involved in photosynthesis. If the temperature is too high, the enzymes are damaged and the rate falls quickly. Farmers in greenhouses often add extra carbon dioxide and light to make crops grow faster.
+
+Cellular Respiration
+Cellular respiration releases the energy stored in glucose so that cells can use it. Aerobic respiration needs oxygen and produces carbon dioxide and water. Aerobic respiration happens in the mitochondria of the cell. When oxygen is in short supply, muscle cells switch to anaerobic respiration, which produces lactic acid. Anaerobic respiration releases much less energy from each glucose molecule than aerobic respiration. Plants carry out respiration all the time, both during the day and at night.

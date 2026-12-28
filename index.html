@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teach Milo: set a confused classmate straight</title>
+  <meta name="description" content="Give Milo your notes or coursebook. He picks out topics, gets a fact wrong in each one, and you have to teach him. Your explanations show what you really understand.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <button class="brand link-plain" data-goto="home" aria-label="Teach Milo home">
+      <span class="logo" id="logo-milo"></span>
+      <span>Teach <strong>Milo</strong></span>
+    </button>
+    <nav aria-label="Pages">
+      <button class="link" data-goto="home">Home</button>
+      <button class="link" data-goto="how">How Milo works</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <section id="home" class="view active" aria-labelledby="home-h">
+      <div class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Learn by teaching · any subject</p>
+          <h1 id="home-h">Milo copied your notes.<br><span class="mark">He got stuff wrong.</span></h1>
+          <p class="lede">Give Milo your coursebook or notes. He picks out the topics, confidently misremembers a fact from each one, and you have to set him straight in your own words. At the end, his <strong>report card</strong> shows what you really understand, and what you quietly <em>agreed with</em>.</p>
+        </div>
+        <div class="hero-milo">
+          <div class="hero-bubble" id="hero-bubble">Hi! I'm Milo. I take <em>excellent</em> notes. Mostly.</div>
+          <div class="hero-char" id="hero-char"></div>
+        </div>
+      </div>
+
+      <!-- Step 1: notes -->
+      <div class="panel" id="notes-panel">
+        <div class="panel-head">
+          <span class="step-num">1</span>
+          <div>
+            <h2>Give Milo your notes</h2>
+            <p class="panel-sub">Paste text, or upload a PDF, .txt or .md file. Headings help Milo find topics.</p>
+          </div>
+        </div>
+        <label for="notes-input" class="sr-only">Your notes</label>
+        <textarea id="notes-input" rows="8" placeholder="Paste a chapter, your class notes, a study guide…"></textarea>
+        <div class="notes-row">
+          <div class="notes-actions">
+            <label class="btn small file-btn">📄 Upload file<input type="file" id="file-input" accept=".pdf,.txt,.md,text/plain,application/pdf" hidden></label>
+            <button class="btn small ghost" id="sample-notes-btn">Use sample biology notes</button>
+          </div>
+          <span class="notes-status" id="notes-status" aria-live="polite"></span>
+        </div>
+        <div class="row-end"><button class="btn primary" id="analyse-btn">Find topics →</button></div>
+      </div>
+
+      <!-- Step 2: topics -->
+      <div class="panel" id="topics-panel" hidden>
+        <div class="panel-head">
+          <span class="step-num">2</span>
+          <div>
+            <h2>Pick what Milo studies</h2>
+            <p class="panel-sub" id="topics-sub"></p>
+          </div>
+        </div>
+        <ul class="topic-picker" id="topic-picker"></ul>
+        <details class="claude-opt" id="claude-opt">
+          <summary>✨ Optional: let Claude write Milo's mistakes</summary>
+          <p>Milo works with no AI. If you want more natural, personalised mistakes, paste your own Anthropic API key. Claude writes a common misconception for each topic from your notes; Milo still judges your explanations with the same rules. Your key and notes go only to Anthropic, and the key stays in this browser.</p>
+          <div class="claude-row">
+            <label>API key <input type="password" id="claude-key" autocomplete="off" placeholder="sk-ant-…"></label>
+            <label>Model
+              <select id="claude-model">
+                <option value="claude-opus-5-6">Claude Opus 5.6 (best)</option>
+                <option value="claude-haiku-5-5">Claude Haiku 5.5 (cheaper)</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" id="claude-remember"> Remember on this device</label>
+          </div>
+        </details>
+        <div class="row-end">
+          <span class="notes-status" id="start-status" aria-live="polite"></span>
+          <button class="btn primary big" id="start-notes-btn">Start teaching Milo</button>
+        </div>
+      </div>
+
+      <h2 class="section-h">No notes handy?</h2>
+      <div class="alt-grid">
+        <div class="alt-card">
+          <h3>⚡ Physics pack</h3>
+          <p>Six classic force-and-motion misconceptions, hand-written and tested. The best place to start.</p>
+          <button class="btn" id="physics-btn">Teach physics</button>
+        </div>
+        <div class="alt-card">
+          <h3>🍿 Watch a sample</h3>
+          <p>Watch a made-up student teach Milo the physics pack, with every kind of result. Takes about a minute.</p>
+          <button class="btn" id="sample-btn">Watch sample</button>
+        </div>
+      </div>
+
+      <div class="why">
+        <div>
+          <h3>Why teaching?</h3>
+          <p>You can get a quiz right without understanding it. Explaining an idea to someone who's sure about the opposite is much harder to fake.</p>
+        </div>
+        <div>
+          <h3>Why a <em>confused</em> classmate?</h3>
+          <p>If you share Milo's mistake, you'll agree with him without noticing. That's the most useful thing he can find, and a quiz score never shows it.</p>
+        </div>
+        <div>
+          <h3>Why no AI?</h3>
+          <p>Every decision Milo makes comes from rules you can read on the <button class="link inline" data-goto="how">How Milo works</button> page. When he isn't sure, he does what a confused classmate does: he asks.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SESSION -->
+    <section id="session" class="view" aria-labelledby="session-h">
+      <div class="stage">
+        <div class="stage-milo" id="stage-milo"></div>
+        <div class="stage-info">
+          <p class="eyebrow" id="progress-label">Idea 1 of 6</p>
+          <h1 id="session-h" class="concept-title"></h1>
+          <p class="scene" id="scene"></p>
+          <div class="brain" id="brain" aria-label="Milo's brain meter"></div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="inspect-toggle">
+          <span>Show how Milo reads me</span>
+        </label>
+      </div>
+
+      <div class="chat" id="chat" role="log" aria-live="polite" aria-label="Conversation with Milo"></div>
+
+      <div class="composer" id="composer">
+        <form id="explain-form" class="explain-form">
+          <label for="explain-input" class="sr-only">Your explanation to Milo</label>
+          <textarea id="explain-input" rows="3" placeholder="Explain it to Milo in your own words…" maxlength="800"></textarea>
+          <div class="form-row">
+            <button type="button" class="btn ghost" id="unsure-btn">I'm not sure</button>
+            <button type="submit" class="btn primary" id="send-btn">Explain</button>
+          </div>
+        </form>
+        <div id="choices" class="choices" hidden></div>
+      </div>
+      <p class="sample-note" id="sample-note" hidden>Sample session: Milo is being taught by a made-up student. <button class="link inline" id="stop-sample">Stop and go home</button></p>
+    </section>
+
+    <!-- REPORT -->
+    <section id="report" class="view" aria-labelledby="report-h">
+      <div class="report-head">
+        <div class="report-milo" id="report-milo"></div>
+        <div>
+          <p class="eyebrow">Milo's report card</p>
+          <h1 id="report-h">What teaching Milo showed</h1>
+          <p class="lede" id="report-summary"></p>
+        </div>
+      </div>
+      <div class="report-actions">
+        <button class="btn" id="print-btn">Print or save as PDF</button>
+        <button class="btn primary" id="again-btn">Teach Milo again</button>
+      </div>
+      <div class="tally" id="tally"></div>
+      <div class="cards" id="report-cards"></div>
+      <p class="fine report-fine">Milo reads explanations with simple rules, and rules can be wrong. Each card shows exactly what Milo based his verdict on, so you can check it.</p>
+    </section>
+
+    <!-- HOW -->
+    <section id="how" class="view" aria-labelledby="how-h">
+      <h1 id="how-h">How Milo works</h1>
+      <p class="lede">Milo uses no AI. Everything below is plain JavaScript you can check. (Claude is an optional extra, and is off unless you add your own key.)</p>
+
+      <h2 class="section-h">1. How Milo reads your notes</h2>
+      <ol class="steps">
+        <li><strong>Find topics.</strong> Milo looks for headings: lines that are short, title-cased, numbered ("2.1 Enzymes") or marked with <code>#</code>. Each heading with enough sentences becomes a topic. Notes without headings get topics from their strongest key phrases instead.</li>
+        <li><strong>Find key terms</strong> with <strong>RAKE</strong> (Rapid Automatic Keyword Extraction). It splits sentences at common words like "the" and "of", and scores the phrases that are left by how often their words appear and how many other words they appear with. Phrases that keep coming up, like "carbon dioxide" or "chloroplasts", become key terms. Very general words like "energy" or "process" are skipped.</li>
+        <li><strong>Pick a fact sentence</strong> for each topic. Good sentences are 7–40 words, don't start with "it" or "this", and contain a key term. Definitions ("X is called…") and cause-and-effect ("…because…") score higher.</li>
+        <li><strong>Make Milo misremember it</strong>, in one of two ways:
+          <ul>
+            <li><strong>Flip a word</strong> that reverses the meaning: increases ↔ decreases, inside ↔ outside, absorbs ↔ releases, aerobic ↔ anaerobic, and about 60 more pairs.</li>
+            <li><strong>Swap a key term</strong> for another key term from your notes, for example "carbon dioxide" ↔ "glucose".</li>
+          </ul>
+        </li>
+        <li><strong>Make a quiz-back question</strong>: Milo blanks out a key term in a <em>different</em> sentence from the same topic, and mixes in two other key terms as wrong answers.</li>
+      </ol>
+
+      <h2 class="section-h">2. How Milo judges your explanation</h2>
+      <ol class="steps">
+        <li>Milo looks for two kinds of phrases in what you wrote: phrases that show the correct idea (for your notes, the word Milo got wrong) and phrases that back his mistake. A mistake phrase doesn't count if it's negated ("it's <em>not</em> outside"), corrected ("change outside to inside") or quoted ("you wrote outside, but…").</li>
+        <li><strong>If Milo isn't sure, he asks.</strong> Neither kind of phrase → a follow-up question. Still nothing, or both kinds at once → "which one do you mean?" with two options. A confused classmate asking is natural, so the rules never have to guess.</li>
+        <li><strong>Milo quizzes you back</strong> on a new question. This catches someone who used the right words without the right idea.</li>
+        <li><strong>The report card</strong> combines both:
+          <table class="rules">
+            <thead><tr><th>Result</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td><span class="pill fixed">Fixed</span></td><td>Your own explanation had the correct idea <em>and</em> you got the quiz-back question right.</td></tr>
+              <tr><td><span class="pill partial">Partly fixed</span></td><td>One of the two was right, but not both.</td></tr>
+              <tr><td><span class="pill agreed">Agreed with Milo</span></td><td>You backed his mistake, picked it when he asked which you meant, or chose it in the quiz-back (without explaining the correct idea first).</td></tr>
+              <tr><td><span class="pill none">Not addressed</span></td><td>No sign either way.</td></tr>
+            </tbody>
+          </table>
+        </li>
+      </ol>
+
+      <h2 class="section-h">How well do the rules work?</h2>
+      <p>For the <strong>physics pack</strong>, I wrote 72 student-style explanations (12 per misconception: correct, misconception-backing, and vague) and labelled each one by hand <em>before</em> running Milo on it. I tuned the rules on half, then ran the other half once.</p>
+      <div class="eval-grid">
+        <div class="stat"><span class="num">92%</span><span>matched my hand label on the 36 held-out explanations (95% range 78–97%)</span></div>
+        <div class="stat"><span class="num">0</span><span>times Milo confidently got it wrong. All 3 misses just led to a follow-up question.</span></div>
+        <div class="stat"><span class="num">0</span><span>correct explanations wrongly read as the misconception</span></div>
+      </div>
+      <p class="fine">Full results: <code>eval/results.md</code>. These explanations were written by me, not real students, so real-world accuracy is probably lower. The coursebook mode is newer and not measured the same way yet; see <code>eval/coursebook-check.md</code> for a hand check of the mistakes it generates.</p>
+
+      <h2 class="section-h">What Milo doesn't do</h2>
+      <ul class="limits">
+        <li>It hasn't been tested with real students or teachers yet.</li>
+        <li>In coursebook mode, Milo's mistakes are word flips and term swaps. They can't capture deep misconceptions the way the hand-written physics pack does, and a few may read awkwardly.</li>
+        <li>It reads phrases, not meaning. That's why it always quizzes you back.</li>
+        <li>PDF reading needs an internet connection the first time (it loads Mozilla's pdf.js). Scanned PDFs with no text layer won't work.</li>
+        <li>It's not a grade. The report card is a starting point for review or a conversation with a teacher.</li>
+      </ul>
+
+      <h2 class="section-h">The physics pack's rules</h2>
+      <div id="rules-list" class="rules-list"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Teach Milo · built for ConstructEd 2026 · plain HTML, CSS and JavaScript · <button class="link inline" data-goto="how">how it works</button> · <a class="link" href="https://github.com/lightningtalal77-create/teach-milo">code on GitHub</a></p>
+  </footer>
+
+  <script src="js/concepts.js"></script>
+  <script src="js/matcher.js"></script>
+  <script src="js/textbook.js"></script>
+  <script src="js/milo.js"></script>
+  <script src="js/claude.js"></script>
+  <script src="js/sample.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
